@@ -8,7 +8,10 @@ spec:
   # The Causely operator (enabled below) updates the mediator, agent, Beyla,
   # trace-controller and trace-worker image tags from the Causely UI. Keep
   # drift detection disabled so Flux doesn't revert those changes between
-  # upgrades. A new CAUSELY_VERSION upgrade still sets the tags to that version.
+  # upgrades. Any Helm upgrade (a new CAUSELY_VERSION or a values change) sets
+  # every Causely image, including the operator and Beyla, back to the chart's
+  # version, so a version chosen in the Causely UI (for example a rollback or a
+  # newer Beyla) lasts only until the next Flux upgrade.
   driftDetection:
     mode: disabled
   chart:
