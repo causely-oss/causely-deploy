@@ -5,6 +5,12 @@ metadata:
   namespace: causely
 spec:
   interval: 1h
+  # The Causely operator (enabled below) updates the mediator, agent, Beyla,
+  # trace-controller and trace-worker image tags from the Causely UI. Keep
+  # drift detection disabled so Flux doesn't revert those changes between
+  # upgrades. A new CAUSELY_VERSION upgrade still sets the tags to that version.
+  driftDetection:
+    mode: disabled
   chart:
     spec:
       chart: causely
@@ -22,3 +28,8 @@ spec:
 
     mediator:
       secretName: causely-token
+
+    # Keep Causely components up to date from the Causely UI, and report
+    # their versions. Set to false to manage versions only through Flux.
+    operator:
+      enabled: true
