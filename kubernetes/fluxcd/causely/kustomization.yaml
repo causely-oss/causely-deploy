@@ -8,4 +8,4 @@ resources:
 
 postBuild:
   substitute:
-    CAUSELY_VERSION: "v1.0.146-0-g5abd90e97d125e19"
+    CAUSELY_VERSION: "v1.0.147-0-g34032f3ec1530277"
