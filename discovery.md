@@ -184,7 +184,7 @@ Cover:
 -   Service topology
 -   Infrastructure inventory
 -   Deployment/version history
--   Incident and alert history
+-   Incident history
 -   SLOs / SLIs
 -   Ownership metadata
 -   Security/audit data Call out:
@@ -195,6 +195,21 @@ Cover:
 -   Areas where only metrics or logs are available
 -   Data that cannot be joined reliably across systems
 -   Agent and MCP activity with no telemetry (no LLM/tool-call traces, no audit log of tool invocations)
+
+### 8.1 Alert Sources
+List every system that generates alerts. Treat alerts separately from incidents: an alert is a condition a monitoring system fired on; an incident is a record opened by a person or tool in response.
+
+| Alert source | Environments / services covered | Sends alerts to | Evidence |
+| --- | --- | --- | --- |
+
+Include:
+-   Observability platforms (e.g. Datadog, Dynatrace, Grafana, New Relic, Splunk)
+-   Prometheus / Alertmanager
+-   Cloud-native alerting (e.g. CloudWatch, Google Cloud Monitoring, Azure Monitor)
+-   Synthetic, uptime, and error-tracking tools
+-   Custom or in-house alerting
+
+Paging, incident, and chat tools (e.g. PagerDuty, Opsgenie, incident.io, Slack) usually receive alerts rather than generate them. List them under "Sends alerts to" unless they create alerts themselves.
 
 ## 9. Agentic Operations: Agents, MCP Tools, and Instructions
 Document how AI agents participate in operating the environment (incident response, triage, deployments, remediation, cost/capacity management, ticketing, on-call, chat-ops, code changes). Distinguish clearly between what is **configured**, what is **available/reachable**, and what is **observed in use**.
